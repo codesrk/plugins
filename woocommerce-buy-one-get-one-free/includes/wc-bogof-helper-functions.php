@@ -359,9 +359,20 @@ add_action( 'edited_term', 'wc_bogof_edited_term', 10, 4 );
  */
 function wc_bogof_cart_item_match_skip( $cart_rule, $cart_item ) {
 	// Skip bundle child items.
+	$skip_bundle = ( class_exists( 'WC_Product_Woosb' ) && ! empty( $cart_item['woosb_parent_id'] ) );
+	
+	// Skip CheckoutWC order bump products (if setting is enabled).
+	$skip_bump = false;
+	$exclude_bumps_setting = get_option( 'wc_bogof_exclude_order_bumps', 'yes' );
+	
+	// Only exclude bump products if the setting is explicitly 'yes' and the cart item has the bump ID
+	if ( $exclude_bumps_setting === 'yes' && ! empty( $cart_item['_cfw_order_bump_id'] ) ) {
+		$skip_bump = true;
+	}
+	
 	return apply_filters(
 		'wc_bogof_cart_item_match_skip',
-		( class_exists( 'WC_Product_Woosb' ) && ! empty( $cart_item['woosb_parent_id'] ) ),
+		$skip_bundle || $skip_bump,
 		$cart_rule,
 		$cart_item
 	);

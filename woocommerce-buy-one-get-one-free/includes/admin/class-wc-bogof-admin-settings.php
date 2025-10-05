@@ -207,6 +207,13 @@ class WC_BOGOF_Admin_Settings {
 					'type'    => 'checkbox',
 				),
 				array(
+					'title'   => __( 'Exclude order bump products', 'wc-buy-one-get-one-free' ),
+					'desc'    => __( 'Exclude CheckoutWC order bump products from BOGO offers. When enabled, bump products will not trigger BOGO rules, but regular products will still be eligible.', 'wc-buy-one-get-one-free' ),
+					'id'      => 'wc_bogof_exclude_order_bumps',
+					'default' => 'yes',
+					'type'    => 'checkbox',
+				),
+				array(
 					'type' => 'sectionend',
 				),
 			)

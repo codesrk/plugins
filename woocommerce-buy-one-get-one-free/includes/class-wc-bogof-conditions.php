@@ -60,6 +60,8 @@ class WC_BOGOF_Conditions {
 		$load_conditions  = array(
 			'WC_BOGOF_Condition_All_Products',
 			'WC_BOGOF_Condition_Product',
+			'WC_BOGOF_Condition_Exclude_Product',
+			'WC_BOGOF_Condition_CFW_Order_Bump',
 			'WC_BOGOF_Condition_Product_Type',
 			'WC_BOGOF_Condition_Variation_Attribute',
 			'WC_BOGOF_Condition_Product_In_Cart',

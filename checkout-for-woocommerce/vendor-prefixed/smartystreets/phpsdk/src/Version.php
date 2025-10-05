@@ -1,0 +1,6 @@
+<?php
+/**
+ * @license Apache-2.0
+ *
+ * Modified by Clifton Griffin on 10-February-2025 using {@see https://github.com/BrianHenryIE/strauss}.
+ */ namespace CheckoutWC\SmartyStreets\PhpSdk;const VERSION = '4.16.25';
